@@ -23,6 +23,7 @@ import {
   RiStackLine,
   RiExchangeLine,
   RiImageLine,
+  RiStickyNoteLine,
 } from 'react-icons/ri';
 
 export const NAV_GROUPS = [
@@ -62,6 +63,7 @@ export const NAV_GROUPS = [
       { label: 'Wallet',       icon: RiWalletLine,    path: '/wallet'        },
       { label: 'Transactions', icon: RiExchangeLine,  path: '/transactions'  },
       { label: 'Expenses',     icon: RiBankCardLine,  path: '/expenses'      },
+      { label: 'Rough Expenses', icon: RiStickyNoteLine, path: '/rough-expenses' },
       { label: 'Calendar',   icon: RiCalendarLine,         path: '/calendar'   },
       { label: 'Letterhead', icon: RiPrinterLine,          path: '/letterhead' },
     ],

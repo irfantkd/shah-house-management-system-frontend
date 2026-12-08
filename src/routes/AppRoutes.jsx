@@ -42,6 +42,7 @@ const TransactionsPage   = lazy(() => import('../pages/Transactions'));
 const PropertiesPage   = lazy(() => import('../pages/Properties'));
 const UsersPage        = lazy(() => import('../pages/Users'));
 const MediaPage        = lazy(() => import('../pages/Media'));
+const RoughExpensesPage = lazy(() => import('../pages/RoughExpenses'));
 
 function PublicRoute({ children }) {
   const isAuth = useSelector(selectIsAuthenticated);
@@ -95,6 +96,7 @@ export default function AppRoutes() {
             <Route path="expenses"      element={<ExpensesPage />}      />
             <Route path="transactions"  element={<TransactionsPage />}  />
             <Route path="calendar"      element={<CalendarPage />}      />
+            <Route path="rough-expenses" element={<RoughExpensesPage />} />
 
             {/* Letterhead */}
             <Route path="letterhead" element={<LetterheadPage />} />

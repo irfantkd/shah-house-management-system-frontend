@@ -33,7 +33,7 @@ const TAG_TYPES = [
   "wallet", "tasks", "task-categories", "contracts", "companies", "company-categories",
   "areas", "assets", "floors", "owners", "notifications", "dashboard",
   "settings", "home-info", "users", "letterheads", "repairs", "warranties",
-  "history", "transactions", "auth",
+  "history", "transactions", "auth", "rough-expenses",
 ];
 
 const downloadBlob = (blob, filename) => {
