@@ -5,11 +5,13 @@ import { motion } from 'framer-motion';
 import {
   ArrowLeft, Car, Home, Banknote, Building2, Crown, Plus, ArrowDownLeft, ArrowUpRight,
   AlertTriangle, Wallet, TrendingUp, TrendingDown, Loader2, Pencil, Trash2, Users,
-  FileDown, BarChart3, Share2, CheckCircle2, RefreshCw,
+  FileDown, BarChart3, Share2, CheckCircle2, RefreshCw, RotateCcw,
 } from 'lucide-react';
 import { useGetQuery, usePostMutation, usePatchMutation, useDeleteMutation, API_BASE_URL } from '../../api/apiSlice';
 import DatePicker from '../../components/ui/DatePicker';
 import { selectCurrentPropertyId, selectCurrentProperty } from '../../store/slices/propertiesSlice';
+import { selectAuthUser } from '../../store/slices/authSlice';
+import ResetWalletModal from './ResetWalletModal';
 import Modal   from '../../components/ui/Modal';
 import Button  from '../../components/ui/Button';
 import SwipeableRow from '../../components/ui/SwipeableRow';
@@ -158,6 +160,8 @@ export default function WalletDetail() {
   const propertyId     = useSelector(selectCurrentPropertyId);
   const property       = useSelector(selectCurrentProperty);
   const authToken      = useSelector((s) => s.auth?.token);
+  const isAdmin        = useSelector(selectAuthUser)?.role === 'admin';
+  const [showReset, setShowReset] = useState(false);
 
   const type     = ['home', 'salary', 'property', 'amaraa'].includes(walletType) ? walletType : 'vehicle';
   const isSalary = type === 'salary';
@@ -431,6 +435,7 @@ export default function WalletDetail() {
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
+          {isAdmin && <Button icon={RotateCcw} variant="danger-outline" onClick={() => setShowReset(true)}>Reset</Button>}
           <Button icon={FileDown} variant="outline" onClick={openReports}>Reports</Button>
           {isSalary
             ? <Button icon={Users} onClick={() => navigate('/employees')}>Manage Employees</Button>
@@ -921,6 +926,8 @@ export default function WalletDetail() {
           </div>
         </form>
       </Modal>
+
+      <ResetWalletModal open={showReset} onClose={() => setShowReset(false)} onReset={() => setListPage(1)} walletType={type} />
     </div>
   );
 }

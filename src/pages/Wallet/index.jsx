@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Wallet, Car, Home, Banknote, Building2, Crown, Plus, ArrowDownLeft, ArrowUpRight,
   AlertTriangle, ChevronRight, Loader2, FileDown, BarChart3, Share2, CheckCircle2,
-  RefreshCw, Search, X, CalendarDays, SlidersHorizontal,
+  RefreshCw, Search, X, CalendarDays, SlidersHorizontal, RotateCcw,
 } from 'lucide-react';
 import { useGetQuery, usePostMutation, API_BASE_URL } from '../../api/apiSlice';
 import DatePicker from '../../components/ui/DatePicker';
 import { selectCurrentPropertyId, selectCurrentProperty } from '../../store/slices/propertiesSlice';
+import { selectAuthUser } from '../../store/slices/authSlice';
+import ResetWalletModal from './ResetWalletModal';
 import Modal  from '../../components/ui/Modal';
 import Button from '../../components/ui/Button';
 import { cn } from '../../utils/cn';
@@ -96,6 +98,8 @@ export default function WalletPage() {
   const propertyId  = useSelector(selectCurrentPropertyId);
   const property    = useSelector(selectCurrentProperty);
   const authToken   = useSelector((s) => s.auth?.token);
+  const isAdmin     = useSelector(selectAuthUser)?.role === 'admin';
+  const [showReset, setShowReset] = useState(false);
 
   const {
     data: walletData,
@@ -301,7 +305,8 @@ export default function WalletPage() {
           </div>
           <p className="text-slate-500 text-[13px]">Manage expense budgets — deposit and track spending by category</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          {isAdmin && <Button icon={RotateCcw} variant="danger-outline" onClick={() => setShowReset(true)}>Reset</Button>}
           <Button icon={FileDown} variant="outline" onClick={() => setShowReports(true)}>Reports</Button>
           <Button icon={Plus} onClick={() => openDeposit('vehicle')}>Deposit Funds</Button>
         </div>
@@ -1131,6 +1136,8 @@ export default function WalletPage() {
           </div>
         </form>
       </Modal>
+
+      <ResetWalletModal open={showReset} onClose={() => setShowReset(false)} onReset={() => setTxnPage(1)} />
     </div>
   );
 }
